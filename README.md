@@ -1,5 +1,12 @@
-# HvA-meter
-De HvanA-website heeft nog geen barometer. In dit project voegen we die toe onder de naam HvA-meter. Daarvoor hebben we de homepage van HvanA nagebouwd en een detailpagina met alle uitslagen gemaakt.
+# About Hvana
+Hvana is een journalistiek platform voor studenten en medewerkers van de Hogeschool van Amsterdam.
+Ze delen nieuws, verhalen, video's en podcasts over wat er speelt binnen en rondom de HvA.
+Ze willen studenten informeren, hun mening laten horen en meer betrokkenheid creëren binnen de hogeschool.
+  
+# Ons project
+Hvana wilt graag een barometer hebben in hun website. In dit project voegen we die toe onder de naam HvA-meter. Daarvoor hebben we de homepage van HvanA nagebouwd en een detailpagina met alle uitslagen gemaakt. 
+Het doel hiervan is om meer interactie met studenten te creëren en hen te stimuleren vaker de website van HvanA te bezoeken.
+Daarnaast hebben we ook een Dashboard gemaakt voor de redactie van Hvana. Dit staat los van de Hvana-Website. In deze dashboard kunnen ze zelf formulieren aanmaken en alle uitslagen zien.
 
 ## Inhoudsopgave
 
@@ -81,16 +88,38 @@ De detailpagina bereik je door in de HvA-meter-balk op het aantal stemmen te kli
 Het ontwerp staat in [Figma](https://www.figma.com/design/9FWic2H39qxzVw1M8mHraP/HavanA?node-id=17-2&t=ZxF1eIDh1nTqIRmE-0).
 
 ### Homepage met HvA-meter-balk
+#### Lightmodus
+<img width="948" height="409" alt="image" src="https://github.com/user-attachments/assets/65266945-3f73-4a24-b14e-6c19910027eb" /></br>
 
-<img width="947" height="434" alt="Homepage met de HvA-meter-balk" src="https://github.com/user-attachments/assets/6469502e-acfb-458d-9d13-ce6cc4299c74" />
+#### Darkmodus 
+<img width="950" height="409" alt="image" src="https://github.com/user-attachments/assets/357751ef-26d8-47a4-96ad-1bb33acdeb3c" /></br>
 
 ### HvA-meter (dialog)
+#### Lightmodus
+<img width="945" height="428" alt="De HvA-meter dialog om een cijfer te geven" src="https://github.com/user-attachments/assets/495ccf4a-e0c2-49eb-9bed-3b75bd77f797" /></br>
 
-<img width="945" height="428" alt="De HvA-meter dialog om een cijfer te geven" src="https://github.com/user-attachments/assets/495ccf4a-e0c2-49eb-9bed-3b75bd77f797" />
+#### Darkmodus
+<img width="951" height="409" alt="image" src="https://github.com/user-attachments/assets/7547597b-ff12-4647-913e-4d7ba69a90e5" /></br>
+
+### Verzend knop states
+- De verzendknop in het formulier heeft verschillende states. Dit is om extra feedback te geven aan de gebruiker. Hierdoor is het duidelijk wat er aan de hand is voor de student. We hebben hieronder de normal state, loading state en de succes state.
+  
+<img width="271" height="328" alt="image" src="https://github.com/user-attachments/assets/ba07cf7f-28da-486b-8876-c0db8c3d78fa" /></br>
+
+### Formulier Melding 
+- Een student kan maar een keer per dag het formulier invullen. Wanneer de student twee keer de formulier invult, wordt er deze melding weergegeven in het formulier.
+#### Lightmodus
+<img width="959" height="413" alt="Schermafbeelding 2026-11-13 104319" src="https://github.com/user-attachments/assets/2ffb3431-512b-4df3-9565-ac31ea1f9868" /></br>
+
+#### Darkmodus
+<img width="939" height="404" alt="Schermafbeelding 2026-11-13 104247" src="https://github.com/user-attachments/assets/5d35d4c1-3842-4f8b-b5f8-f73c01f8f1f7" /></br>
 
 ### Detailpagina met uitslagen
+#### Lightmodus
+<img width="942" height="435" alt="Detailpagina met alle uitslagen" src="https://github.com/user-attachments/assets/c04fc53e-2a7b-4bb2-9838-0cbab4c5fa00" /></br>
 
-<img width="942" height="435" alt="Detailpagina met alle uitslagen" src="https://github.com/user-attachments/assets/c04fc53e-2a7b-4bb2-9838-0cbab4c5fa00" />
+#### Darkmodus
+<img width="944" height="411" alt="image" src="https://github.com/user-attachments/assets/003f2c38-7280-4bfd-985f-21157f1f84dd" /></br>
 
 ## Gebruik van de site
 
@@ -128,7 +157,7 @@ Het ontwerp staat in [Figma](https://www.figma.com/design/9FWic2H39qxzVw1M8mHraP
 - **Styleguide:** kleuren, fonts, spacing en tekstgroottes staan als CSS-variabelen in de styleguide, zodat beide pagina's hetzelfde ogen.
 - **Ontwerp:** gebaseerd op de Figma-ontwerpen.
 
-## Datamodel
+## Datamodel Hvana website
 
 Het datamodel laat zien welke gegevens we opslaan en hoe ze aan elkaar gekoppeld zijn. De tabellen staan in Directus:
 
@@ -137,7 +166,12 @@ Het datamodel laat zien welke gegevens we opslaan en hoe ze aan elkaar gekoppeld
 
 Het model is aangepast na feedback van een docent (zie issue #31).
 
-![Datamodel](image.png)
+![Datamodel](image.png)</br>
+
+## Datamodel redactie website
+Dit datamodel is voor het redactiedashboard, zodat de redactie zelf formulieren kan aanmaken en de bijbehorende uitslagen kan inzien. Het beschrijft hoe polls, vragen, antwoordmogelijkheden, inzendingen en antwoorden met elkaar verbonden zijn. Hierdoor kunnen verschillende soorten vragen worden aangemaakt en de resultaten overzichtelijk worden opgeslagen en weergegeven.
+
+<img width="6128" height="6961" alt="Poll Editor Routing Architecture-2026-11-25-141601" src="https://github.com/user-attachments/assets/4e699ec8-0ded-4559-92d6-b23ede588fab" /></br>
 
 ## Kenmerken van de site (code)
 
@@ -162,6 +196,7 @@ src/
     └── meter-uitslag/
         ├── +page.svelte          # detailpagina
         └── +page.server.js       # alle uitslagen ophalen + stem opslaan
+
 ```
 
 De components zijn opgebouwd volgens atomic design: atomen, molecules en organisms.
