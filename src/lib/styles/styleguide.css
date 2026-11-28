@@ -36,9 +36,9 @@
   --background-color: var(--white);
   --text-color-dark: var(--black);
   --text-color-light: var(--white);
-  --text-color-muted: hsl(224, 10%, 38%);
+  --text-color-muted: hsl(224, 11%, 34%);
   --border-color-light: hsl(225, 21%, 93%);
-  --danger-color: hsl(0, 85%, 40%);
+  --danger-color: hsl(0, 87%, 37%);
   --danger-color-hover: hsl(0, 85%, 30%);
 
   /* Typografie */
