@@ -49,6 +49,7 @@
 
 <style>
   section {
+    container-type: inline-size;
     width: 100%;
     max-width: var(--content-width);
     margin-inline: auto;
@@ -198,7 +199,7 @@
     }
 
 
-  @media (min-width: 48em) {
+  @container (min-width: 48em) {
     th,
     td {
       padding: var(--spacing-s);
@@ -223,7 +224,7 @@
 
  
   /* Desktop */
-  @media (min-width: 64em) {
+  @container (min-width: 64em) {
     th,
     td {
       padding: var(--spacing-s) var(--spacing-m);
@@ -233,6 +234,5 @@
       display: table-cell;
     }
   }
-
 
 </style>
