@@ -1,4 +1,5 @@
 <script>
+import { fade } from 'svelte/transition';
   import "../styles/styleguide.css";
  import { deserialize } from "$app/forms";
 
@@ -128,9 +129,11 @@
         required
       />
       <button type="submit" class="submit_button">Verzend</button>
-      <p class="form_message" aria-live="polite">
+      {#if melding}
+      <p class="form_message" aria-live="polite"  transition:fade={{ duration: 300 }}>
   {melding}
 </p>
+{/if}
     </form>
   </div>
 </dialog>
