@@ -65,7 +65,7 @@ import { fade } from 'svelte/transition';
 </script>
 
 <dialog class="popup" id="popup">
-  <div class="popup_inner" transition:fade={{ duration: 300 }}>
+  <div class="popup_inner">
     <button
       type="button"
       class="close_button"
