@@ -14,7 +14,10 @@
 <style>
   .dashboard {
     min-height: 100vh;
-    /* Blauwe balk bovenaan (305px, zoals in het design), daaronder lichtblauw */
-    background: linear-gradient(var(--blue) 0 305px, var(--light-blue) 305px);
+    /* Blauwe balk bovenaan, daaronder lichtblauw */
+    background: linear-gradient(
+      var(--blue) 0 var(--hero-height),
+      var(--light-blue) var(--hero-height)
+    );
   }
 </style>
