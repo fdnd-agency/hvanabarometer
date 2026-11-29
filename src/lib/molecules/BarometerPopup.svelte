@@ -56,7 +56,7 @@
       ➜] Sluiten
     </button>
 
-    <h2>Geef je cijfer aan de HvA</h2>
+    <h2>Hoe beoordeel jij de Hva als student?</h2>
 
     <form
       class="HVAmeter-form"
@@ -66,7 +66,7 @@
     >
       <fieldset>
         <legend>
-          Hoe voel je je vandaag over de HvA? Geef een cijfer van 1 tot 10 en
+          Hoe voel je als student vandaag over de HvA? Geef een cijfer van 1 tot 10 en
           licht toe waarom je dit cijfer kiest.
         </legend>
 
@@ -84,7 +84,7 @@
       </fieldset>
 
       <label for="toelichting" class="explanation_label">
-        Waarom geef je de HvA vandaag dit cijfer?</label
+        Waarom geef je als student de HvA vandaag dit cijfer?</label
       >
       <textarea
         id="toelichting"
@@ -95,7 +95,7 @@
       ></textarea>
 
       <label for="email">
-        <span class="hva-email">HvA e-mailadres </span>
+        <span class="hva-email">HvA-studenten e-mailadres </span>
         <span class="required_mark">★ verplicht</span>
       </label>
       <input

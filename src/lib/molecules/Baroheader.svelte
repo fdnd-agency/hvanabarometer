@@ -19,7 +19,7 @@
     </span>
   </p>
   <p class="question">Welk cijfer geef jij je dag?</p>
-  <button class="vote" command="show-modal" commandfor="popup">Stem ➔</button>
+  <button class="vote" command="show-modal" commandfor="popup"><p>Stem ➔</p></button>
 </header>
 
 <style>
@@ -73,7 +73,6 @@
       background-color: rgb(255, 255, 255);
       color: #1450d2;
       font-weight: 800;
-      text-transform: uppercase;
       cursor: pointer;
       transition: transform 0.2s ease;
 
@@ -154,7 +153,6 @@
       .question {
         display: inline;
         margin-left: auto;
-        font-size: 1.125rem;
       }
 
       .vote {

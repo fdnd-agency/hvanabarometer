@@ -17,9 +17,9 @@
 
 <section>
     <div class="inner">
-        <p class="label">Barometer</p>
+        <p class="label">Hva-meter</p>
 
-        <h1>Hoe ervaren studenten de HvA vandaag?</h1>
+        <h1>Welk cijfer geef jij de Hva?</h1>
 
         <p class="intro">
             Elke dag geven HvA-studenten anoniem een cijfer aan hun dag op de
