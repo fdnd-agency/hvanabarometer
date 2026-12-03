@@ -1,3 +1,83 @@
+<script>
+  import { onMount, tick } from "svelte";
+  import { gsap } from "gsap";
+
+  let { title, slides, finishLink } = $props();
+
+  let slideList;
+  let currentIndex = $state(0);
+  let isEnhanced = $state(false);
+  let isAnimating = false;
+
+  const slideId = (index) => `slide-${index + 1}`;
+
+  // Zet de focus in de nieuwe slide op dezelfde soort link als waarop geklikt is,
+  // zodat toetsenbordgebruikers niet op een inerte slide achterblijven
+  function moveFocus(slide, selector) {
+    const target =
+      slide.querySelector(selector) ?? slide.querySelector('a[aria-current="step"]');
+    target.focus({ preventScroll: true });
+  }
+
+  function showSlide(nextIndex, focusSelector) {
+    if (nextIndex === currentIndex || isAnimating) return;
+
+    const direction = nextIndex > currentIndex ? 1 : -1;
+    const oldSlide = slideList.children[currentIndex];
+    const newSlide = slideList.children[nextIndex];
+    currentIndex = nextIndex;
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(oldSlide, { autoAlpha: 0 });
+      gsap.set(newSlide, { autoAlpha: 1 });
+      tick().then(() => moveFocus(newSlide, focusSelector));
+      return;
+    }
+
+    isAnimating = true;
+    const [oldPanel, oldCard] = oldSlide.querySelectorAll("h2, p");
+    const [newPanel, newCard] = newSlide.querySelectorAll("h2, p");
+
+    gsap
+      .timeline({ onComplete: () => (isAnimating = false) })
+      // oud paneel wordt weggeslingerd, kaartje valt eraf
+      .to(oldPanel, { xPercent: -120 * direction, rotation: -10 * direction, duration: 0.4, ease: "power3.in" })
+      .to(oldCard, { yPercent: 80, rotation: 25 * direction, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, "<")
+      .set(oldSlide, { autoAlpha: 0 })
+      .set([oldPanel, oldCard], { clearProps: "transform,opacity,visibility" })
+      .set(newSlide, { autoAlpha: 1 })
+      .call(() => moveFocus(newSlide, focusSelector))
+      // nieuw paneel knalt erin met overshoot
+      .from(newPanel, { xPercent: 120 * direction, rotation: 8 * direction, duration: 0.6, ease: "back.out(1.6)" })
+      // kaartje wordt erop gestempeld
+      .from(newCard, { scale: 2.5, rotation: -12, autoAlpha: 0, duration: 0.3, ease: "power4.in" }, "-=0.25")
+      // stempel-schok
+      .to(newSlide, { x: 8, duration: 0.05, repeat: 3, yoyo: true })
+      .set(newSlide, { clearProps: "transform" });
+  }
+
+  function handleClick(event) {
+    const link = event.target.closest('a[href^="#slide-"]');
+    if (!link) return;
+
+    event.preventDefault();
+    const nextIndex = Number(link.hash.replace("#slide-", "")) - 1;
+    const focusSelector = link.rel ? `a[rel="${link.rel}"]` : `a[href="${link.hash}"]`;
+    showSlide(nextIndex, focusSelector);
+  }
+
+  // Progressive enhancement: zonder JS is dit een scroll-snap carrousel met ankerlinks.
+  // Met JS worden de slides op elkaar gestapeld en neemt GSAP de overgang over.
+  onMount(() => {
+    const startIndex = slides.findIndex((_, index) => location.hash === `#${slideId(index)}`);
+    currentIndex = Math.max(startIndex, 0);
+    isEnhanced = true;
+    gsap.set(slideList.children, { autoAlpha: (index) => (index === currentIndex ? 1 : 0) });
+
+    slideList.addEventListener("click", handleClick);
+    return () => slideList.removeEventListener("click", handleClick);
+  });
+</script>
 
 <section class="intro-carousel">
   <h1>{title}</h1>
