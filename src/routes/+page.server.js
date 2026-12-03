@@ -29,6 +29,7 @@ export async function load({ fetch }) {
     return {
       average,
       voteCount: votes.length,
+      votes: votes.map(vote => vote.score),
     };
   } catch (error) {
     // Netwerkfout: Directus is onbereikbaar, dus fallback teruggeven in plaats van een 500-pagina
