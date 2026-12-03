@@ -1,3 +1,36 @@
+<script>
+    let { votes = [] } = $props();
+
+    // kleuren voor de balletjes
+    const colors = [
+        '#d93a2b', '#e85a2c', '#f07a2e', '#f59a33', '#f7bb3a',
+        '#e3d046', '#9bcb5a', '#4fb784', '#2fc0d6', '#e6f7ff'
+    ];
+
+    let allVotes = $state([...votes]);
+    let chosenGrade = $state(null);
+    let hasVoted = $state(false);
+
+    //de stemmen berekenen
+    let average = $derived(calculateAverage(allVotes));
+
+    function calculateAverage(list) {
+    if (list.length === 0) return 0;
+
+    let total = 0;
+    for (let vote of list) {
+      total += vote;
+    }
+    return total / list.length;
+    }
+
+    function vote(event) {
+        event.preventDefault();
+        allVotes.push(Number(chosenGrade));
+        hasVoted = true;
+    }
+</script>
+
 <section class="hva-meter">
   <h2 class="hva-meter__title">HvA-Meter vandaag</h2>
 
