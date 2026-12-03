@@ -8,7 +8,14 @@
     {#each responses as response (response.id)}
         <article class="cards">
             <span>{response.score}</span>
-            <p>{response.explanation || "Geen toelichting gegeven"}</p>
+        <div class="tube">
+            <p class="line line1">{response.explanation || "Geen toelichting gegeven"}</p>
+            <p class="line line2">{response.explanation || "Geen toelichting gegeven"}</p>
+            <p class="line line3">{response.explanation || "Geen toelichting gegeven"}</p>
+            <p class="line line4">{response.explanation || "Geen toelichting gegeven"}</p>
+
+            </div>
+
             <time datetime={response.submitted_at}
                 >Vandaag {new Date(response.submitted_at).toLocaleString(
                     "nl-NL",
