@@ -1,6 +1,9 @@
 <script>
     let { votes = [] } = $props();
 
+    import { onMount } from 'svelte';
+    import gsap from 'gsap';
+
     // kleuren voor de balletjes
     const colors = [
         '#d93a2b', '#e85a2c', '#f07a2e', '#f59a33', '#f7bb3a',
@@ -24,10 +27,43 @@
     return total / list.length;
     }
 
+    // Het getal dat op het scherm staat. Begint op 0 en telt op naar het gemiddelde.
+    let shownAverage = $state(0);
+
+    // GSAP animeert dit object. shownAverage neemt elke frame het nieuwe getal over.
+    const counter = { value: 0 };
+
+    function animateAverage(newAverage) {
+    // Wil iemand geen beweging? Dan meteen het eindgetal tonen.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        shownAverage = newAverage;
+        return;
+    }
+
+    gsap.to(counter, {
+        value: newAverage,
+        duration: 1.5,
+        ease: 'power2.out',
+        overwrite: true,
+        onUpdate: () => {
+        shownAverage = counter.value;
+        }
+    });
+    }
+
+    // Als het component op de pagina staat: tel op van 0 naar het gemiddelde.
+    onMount(() => {
+    animateAverage(average);
+
+    // Opruimen als je de pagina verlaat.
+    return () => gsap.killTweensOf(counter);
+});
+
     function vote(event) {
         event.preventDefault();
         allVotes.push(Number(chosenGrade));
         hasVoted = true;
+        animateAverage(average); 
     }
 </script>
 
@@ -35,7 +71,7 @@
   <h2 class="hva-meter__title">HvA-Meter vandaag</h2>
 
   <p class="hva-meter__score">
-    <output>{average.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</output>
+    <output>{shownAverage.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</output>
     <span class="hva-meter__count">{allVotes.length} stemmen</span>
   </p>
 
