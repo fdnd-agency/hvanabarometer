@@ -4,10 +4,12 @@
   import Baroheader from "$lib/molecules/Baroheader.svelte";
   import BlauweArtikel from "$lib/molecules/BlauweArtikel.svelte";
   import BarometerPopup from "$lib/molecules/BarometerPopup.svelte";
+  import NumberIntro from '$lib/components/NumberIntro.svelte';
   let { data } = $props();
 </script>
 
 <Header />
+<NumberIntro />
 <Baroheader average={data.average} voteCount={data.voteCount} />
 <BarometerPopup />
 <main>
