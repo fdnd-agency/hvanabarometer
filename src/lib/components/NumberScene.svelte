@@ -33,7 +33,7 @@
   });
 </script>
 
-<T.PerspectiveCamera makeDefault position={[0, 0, 12]} />
+<T.PerspectiveCamera makeDefault position={[0, 0.5, 9]} />
 
 <T.AmbientLight intensity={0.5} />
 <T.DirectionalLight position={[3, 5, 5]} intensity={2} />

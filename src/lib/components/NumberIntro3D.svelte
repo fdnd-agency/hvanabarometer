@@ -11,6 +11,7 @@
 
 <style>
   .number-intro-3d {
-    height: 300px;
+    height: 12rem;
+    background-color: var(--primary-color);
   }
 </style>
