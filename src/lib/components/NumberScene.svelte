@@ -16,6 +16,13 @@
   );
 
   onMount(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+        gsap.set(numbers, { y: 0, rotation: 0 });
+        return;
+    }
+
     gsap.to(numbers, {
       y: 0,
       rotation: 0,
