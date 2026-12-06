@@ -4,6 +4,8 @@
   import { Text3DGeometry } from '@threlte/extras';
   import gsap from 'gsap';
 
+  let { average } = $props();
+
   const values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const radius = 4;
 
@@ -18,10 +20,13 @@
     };
   });
 
+  const score = $derived(Math.min(10, Math.max(1, Math.round(average))));
+
   const carousel = $state({ rotation: 0 });
 
   onMount(() => {
-    const endRotation = Math.PI * 2 * 3;
+    const scoreAngle = numbers[score - 1].angle;
+    const endRotation = Math.PI * 2 * 3 - scoreAngle;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
@@ -52,7 +57,7 @@
         rotation={[0, number.angle, 0]}
     >
         <Text3DGeometry text={String(number.value)} size={1} depth={0.4} />
-        <T.MeshStandardMaterial color="hotpink" />
+        <T.MeshStandardMaterial color={number.value === score ? 'white' : 'hotpink'} />
     </T.Mesh>
     {/each}
 </T.Group>

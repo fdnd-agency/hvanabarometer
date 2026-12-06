@@ -9,7 +9,7 @@
 </script>
 
 <Header />
-<NumberIntro3D />
+<NumberIntro3D average={data.average} />
 <Baroheader average={data.average} voteCount={data.voteCount} />
 <BarometerPopup />
 <main>

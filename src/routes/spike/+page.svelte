@@ -5,4 +5,4 @@
 
 <h1>test test</h1>
 <NumberIntro />
-<NumberIntro3D />
+<NumberIntro3D average={7} />
