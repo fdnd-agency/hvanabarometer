@@ -1,0 +1,16 @@
+<script>
+  import { Canvas } from '@threlte/core';
+  import NumberScene from './NumberScene.svelte';
+</script>
+
+<div class="number-intro-3d" aria-hidden="true">
+  <Canvas>
+    <NumberScene />
+  </Canvas>
+</div>
+
+<style>
+  .number-intro-3d {
+    height: 300px;
+  }
+</style>
