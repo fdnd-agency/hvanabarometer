@@ -36,3 +36,95 @@
 
   <button class="meter__submit">Verstuur</button>
 </form>
+
+<style>
+.meter {
+  display: grid;
+  gap: var(--spacing-m);
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+  padding: var(--spacing-l) var(--spacing-s);
+  background-color: rgb(246, 221, 239);
+}
+
+.meter__question {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  margin-block-end: var(--spacing-xl);
+}
+
+.meter__scale {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.meter__option {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-inline-size: var(--target-size);
+  border: var(--border-thick);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.meter__option:has(:checked) {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-on-primary);
+  anchor-name: --chosen-score;
+}
+
+.meter__option:has(:focus-visible) {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.meter__input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.meter__tooltip {
+  display: block;
+  inline-size: fit-content;
+  padding: var(--spacing-xs) var(--spacing-s);
+  border-radius: 2rem;
+  background: var(--pink);
+  color: var(--black);
+  font-family: var(--font-heading);
+  text-box: trim-both cap alphabetic;
+}
+
+.meter__tooltip:empty {
+  display: none;
+}
+
+.meter__submit {
+  justify-self: start;
+  min-block-size: var(--target-size);
+  padding: var(--spacing-xs) var(--spacing-m);
+  border: 0;
+  border-radius: 2rem;
+  background: var(--primary-color);
+  color: var(--text-on-primary);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+@supports (anchor-name: --chosen-score) {
+  .meter__tooltip {
+    position: absolute;
+    position-anchor: --chosen-score;
+    position-area: top;
+    justify-self: anchor-center;
+    position-try-fallbacks: flip-block;
+    min-inline-size: calc(anchor-size(width) * 2);
+    margin-block-end: 0.75rem;
+    text-align: center;
+  }
+}
+</style>
