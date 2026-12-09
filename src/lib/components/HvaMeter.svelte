@@ -44,7 +44,7 @@
   max-inline-size: var(--content-width);
   margin-inline: auto;
   padding: var(--spacing-l) var(--spacing-s);
-  background-color: rgb(246, 221, 239);
+  background-color: rgb(240, 226, 236);
 }
 
 .meter__question {
@@ -125,6 +125,28 @@
     min-inline-size: calc(anchor-size(width) * 2);
     margin-block-end: 0.75rem;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter__option {
+    transition: scale 0.15s;
+  }
+
+  .meter__option:hover {
+  border-color: var(--primary-color);
+  scale: 1.08;
+  }
+
+  .meter__tooltip {
+    animation: pop 0.35s cubic-bezier(0.35, 1.55, 0.65, 1);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
   }
 }
 </style>
