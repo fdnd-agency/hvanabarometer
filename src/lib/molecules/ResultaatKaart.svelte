@@ -10,10 +10,7 @@
             <span>{response.score}</span>
         <div class="tube">
             <p class="line line1">{response.explanation || "Geen toelichting gegeven"}</p>
-            <p class="line line2">{response.explanation || "Geen toelichting gegeven"}</p>
-            <p class="line line3">{response.explanation || "Geen toelichting gegeven"}</p>
-            <p class="line line4">{response.explanation || "Geen toelichting gegeven"}</p>
-
+          
             </div>
 
             <time datetime={response.submitted_at}
@@ -40,7 +37,101 @@
     </button>
 </section>
 
+<svg width="0" height="0">
+	<filter id="offset" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+		<feColorMatrix result="text-r" in="SourceGraphic" values="
+			0 0 0 0 1
+			0 0 0 0 0
+			0 0 0 0 0
+			0 0 1 0 0
+		" />
+		<feColorMatrix result="text-g" in="SourceGraphic" values="
+			0 0 0 0 0
+			0 0 0 0 1
+			0 0 0 0 0
+			0 0 1 0 0
+		" />
+		<feColorMatrix result="text-b" in="SourceGraphic" values="
+			0 0 0 0 0
+			0 0 0 0 0
+			0 0 0 0 1
+			0 0 1 0 0
+		" />
+		<feColorMatrix result="displacement" in="SourceGraphic" values="
+			1 0 0 -.5 .5
+			0 0 0 0 .5
+			0 0 1 0 0
+			0 0 0 0 1
+		" />
+		<feDisplacementMap result="o-r" in="text-r" in2="displacement" scale="0.30" yChannelSelector="R" xChannelSelector="G" />
+		<feDisplacementMap result="o-g" in="text-g" in2="displacement" scale="0.60" yChannelSelector="R" xChannelSelector="G" />
+		<feDisplacementMap result="o-b" in="text-b" in2="displacement" scale="0.90" yChannelSelector="R" xChannelSelector="G" />
+		<feComposite in2="o-g" operator="lighter" />
+		<feComposite in2="o-r" operator="lighter" />
+	</filter>
+</svg>
 <style>
+
+
+.cards {
+     
+    animation: glitch linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 90%;
+    &:hover{
+ width: 80%;
+    }
+}
+
+@keyframes glitch {
+    0% {
+        filter: none;
+        transform: skewX(0);
+    }
+
+    30% {
+        filter: url("#offset");
+        transform: skewX(-20deg);
+    }
+
+    31% {
+        transform: skewX(20deg);
+    }
+
+    32% {
+        transform: skewX(-20deg);
+    }
+
+    33% {
+        transform: skewX(20deg);
+    }
+
+    34% {
+        transform: skewX(0);
+    }
+
+    50% {
+        filter: none;
+    }
+
+    70% {
+        filter: url("#offset");
+    }
+
+    80% {
+        filter: none;
+    }
+
+    90% {
+        filter: url("#offset");
+    }
+
+    100% {
+        filter: none;
+        transform: skewX(0);
+    }
+}
+
     .result-section {
         margin-top: 50px;
     }
@@ -51,6 +142,7 @@
         color: var(--text);
     }
     .cards {
+        background-color: rgba(82, 81, 81, 0.482);
         display: grid;
         grid-template-columns: 80px 1fr;
         grid-template-rows: auto auto;
