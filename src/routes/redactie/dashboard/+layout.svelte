@@ -4,15 +4,14 @@
   let { children } = $props();
 </script>
 
-<div class="dashboard">
+<main>
   <DashboardHeader />
 
-  <main></main>
   {@render children()}
-</div>
+</main>
 
 <style>
-  .dashboard {
+  main {
     min-height: 100vh;
     /* Blauwe balk bovenaan, daaronder lichtblauw */
     background: linear-gradient(
