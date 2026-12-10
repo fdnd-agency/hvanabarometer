@@ -41,8 +41,6 @@
 .meter {
   display: grid;
   gap: var(--spacing-m);
-  max-inline-size: var(--content-width);
-  margin-inline: auto;
   padding: var(--spacing-l) var(--spacing-s);
   background-color: rgb(240, 226, 236);
 }
@@ -55,14 +53,14 @@
 
 .meter__scale {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, 3rem);
   gap: var(--spacing-xl) var(--spacing-xs);
 }
 
 @media (min-width: 40rem) {
   .meter__scale {
-    grid-template-columns: repeat(10, 1fr);
-    gap: var(--spacing-xs);
+    grid-template-columns: repeat(10, 3rem);
+    gap: var(--spacing-m);
   }
 }
 
@@ -70,7 +68,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  min-inline-size: var(--target-size);
+  min-inline-size: 3rem;
   border: var(--border-thick);
   border-radius: 50%;
   cursor: pointer;
