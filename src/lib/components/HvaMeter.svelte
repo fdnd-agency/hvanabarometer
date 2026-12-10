@@ -126,6 +126,24 @@
     margin-block-end: 0.75rem;
     text-align: center;
   }
+
+  @supports (clip-path: shape(from 0% 0%, line to 100% 0%)) {
+    .meter__tooltip::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-start: 50%;
+        translate: -50% -1px;
+        inline-size: 1rem;
+        block-size: 0.6rem;
+        background: inherit;
+        clip-path: shape(from 0% 0%, line to 100% 0%, line to 50% 100%, close);
+    }
+  }
+}
+
+.meter__option:hover {
+  border-color: var(--primary-color);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -134,8 +152,7 @@
   }
 
   .meter__option:hover {
-  border-color: var(--primary-color);
-  scale: 1.08;
+    scale: 1.08;
   }
 
   .meter__tooltip {
@@ -147,20 +164,6 @@
   from {
     scale: 0.4;
     opacity: 0;
-  }
-}
-
-@supports (clip-path: shape(from 0% 0%, line to 100% 0%)) {
-  .meter__tooltip::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline-start: 50%;
-    translate: -50% -1px;
-    inline-size: 1rem;
-    block-size: 0.6rem;
-    background: inherit;
-    clip-path: shape(from 0% 0%, line to 100% 0%, line to 50% 100%, close);
   }
 }
 </style>
