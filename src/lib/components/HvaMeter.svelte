@@ -55,8 +55,15 @@
 
 .meter__scale {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: var(--spacing-xs);
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-xl) var(--spacing-xs);
+}
+
+@media (min-width: 40rem) {
+  .meter__scale {
+    grid-template-columns: repeat(10, 1fr);
+    gap: var(--spacing-xs);
+  }
 }
 
 .meter__option {
