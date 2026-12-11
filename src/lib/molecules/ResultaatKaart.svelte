@@ -7,9 +7,9 @@
 
     {#each responses as response (response.id)}
         <article class="cards">
-            <span>{response.score}</span>
-            <p>{response.explanation || "Geen toelichting gegeven"}</p>
-            <time datetime={response.submitted_at}
+            <span class="score">{response.score}</span>
+            <p class="explanation">{response.explanation || "Geen toelichting gegeven"}</p>
+            <time class="submitted" datetime={response.submitted_at}
                 >Vandaag {new Date(response.submitted_at).toLocaleString(
                     "nl-NL",
                     {
@@ -34,6 +34,96 @@
 </section>
 
 <style>
+
+/* scrollinggg animation*/
+@supports (animation-timeline: view()) {
+    .cards {
+        animation: card-entry linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes card-entry {
+    from {
+        opacity: 0;
+        translate: 0 80px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+
+/* kaart raare draai effect*/
+.cards:hover .score {
+    animation: score-crazy 1s ease-in-out infinite;
+}
+
+.cards:hover .explanation {
+    animation: text-crazy 1.4s ease-in-out infinite;
+}
+
+.cards:hover .submitted {
+    animation: time-crazy 1.2s ease-in-out infinite;
+}
+
+@keyframes score-crazy {
+    0%, 100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+
+    30% {
+        scale: 1.3;
+        rotate: -10deg;
+    }
+
+    60% {
+        scale: 0.85;
+        rotate: 10deg;
+    }
+}
+
+@keyframes text-crazy {
+    0%, 100% {
+        transform: skewX(0deg) scaleX(1);
+    }
+
+    30% {
+        transform: skewX(-5deg) scaleX(1.04);
+    }
+
+    60% {
+        transform: skewX(5deg) scaleX(0.96);
+    }
+}
+
+@keyframes time-crazy {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(-3deg) translateX(5px);
+    }
+}
+
+/* geeft versschillende vertragingen*/
+@supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .cards:hover .score,
+    .cards:hover .explanation,
+    .cards:hover .submitted {
+        animation-delay: calc((sibling-index() - 1) * 100ms);
+    }
+}
+
+
+
+
     .result-section {
         margin-top: 50px;
     }
