@@ -1,3 +1,5 @@
+import { fail } from "@sveltejs/kit";
+
 // Basis-URL van de Directus API
 const BASE_URL = "https://fdnd-agency.directus.app/items";
 
@@ -54,8 +56,41 @@ export async function load({ fetch }) {
 
     return { peilingen };
   } catch (error) {
-    // 500-pagina voor als directus onbreikbaaar is
+    // Directus onbereikbaar of foutcode: lege lijst in plaats van een 500-pagina
     console.error("Fout bij laden peilingen:", error);
     return { peilingen: [] };
   }
 }
+
+export const actions = {
+  verwijder: async ({ request, fetch }) => {
+    const formData = await request.formData();
+    const id = formData.get("id")?.toString();
+
+    // validatie met id 
+    if (!id) {
+      return fail(400, { error: "Geen peiling gekozen." });
+    }
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/hvana_polls/${encodeURIComponent(id)}`,
+        { method: "DELETE" },
+      );
+
+      // Directus reageert met een foutcode
+      if (!response.ok) {
+        console.error(await response.text());
+        return fail(500, { error: "Kon de peiling niet verwijderen." });
+      }
+
+      return { success: true };
+    } catch (error) {
+      // Als Directus onbereikbaar is
+      console.error("Fout bij verwijderen peiling:", error);
+      return fail(500, {
+        error: "De server is tijdelijk niet bereikbaar. Probeer het later opnieuw.",
+      });
+    }
+  },
+};
