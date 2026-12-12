@@ -1,5 +1,7 @@
 <script>
-  let { peilingen = [] } = $props();
+  import { enhance } from "$app/forms";
+
+  let { peilingen = [], error = "" } = $props();
 
   const formatTotal = (n) => (n ? n.toLocaleString("nl-NL") : "–");
 </script>
@@ -10,6 +12,10 @@
     <a class="add-button" href="/redactie/peilingen/nieuw">+ Nieuwe peiling</a>
   </header>
 
+  {#if error}
+    <p class="error">{error}</p>
+  {/if}
+
 
   <table>
     <thead>
@@ -17,7 +23,8 @@
         <th scope="col">Vraag</th>
         <th scope="col" class="type">Type</th>
         <th scope="col" class="audience">Doelgroep</th>
-        <th scope="col" class="total">Totaal</th>          <th scope="col" class="actions">Acties</th>
+        <th scope="col" class="total">Totaal</th>         
+        <th scope="col" class="actions">Acties</th>
       </tr>
     </thead>
 
@@ -34,7 +41,7 @@
             
             <td class="actions">
               <a class="form-link" href="/redactie/peilingen/{peiling.slug}">Formulier</a>
-              <form method="POST" action="?/verwijder">
+              <form method="POST" action="?/verwijder" use:enhance>
                 <input type="hidden" name="id" value={peiling.id} />
                 <button type="submit" class="delete">Verwijder</button>
               </form>
@@ -77,6 +84,12 @@
         background: color-mix(in hsl, var(--primary-color), black 20%);
         text-decoration: none;
       }
+  }
+
+  .error {
+    margin-bottom: var(--spacing-s);
+    color: var(--danger-color);
+    font-weight: var(--font-weight-bold);
   }
 
   table {
