@@ -25,7 +25,7 @@
         {#each peilingen as peiling (peiling.id)}
           <tr>
             <td class="question">
-              <a href="/redactie/peilingen/{peiling.id}">{peiling.vraag}</a>
+              <a href="/redactie/peilingen/{peiling.slug}">{peiling.vraag}</a>
             </td>
 
             <td class="type">{peiling.type}</td>
@@ -33,7 +33,7 @@
             <td class="total">{formatTotal(peiling.totaal)}</td>
             
             <td class="actions">
-              <a class="form-link" href="/redactie/peilingen/{peiling.id}">Formulier</a>
+              <a class="form-link" href="/redactie/peilingen/{peiling.slug}">Formulier</a>
               <form method="POST" action="?/verwijder">
                 <input type="hidden" name="id" value={peiling.id} />
                 <button type="submit" class="delete">Verwijder</button>
