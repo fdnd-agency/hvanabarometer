@@ -108,7 +108,7 @@ import { fade } from 'svelte/transition';
         {#each ["Eens", "Oneens"] as optie}
             <label>
                 <input
-                    type="checkbox"
+                    type="radio"
                     name={`vraag_${vraag.id}`}
                     value={optie}
                     required={vraag.verplicht ?? false}
@@ -279,12 +279,26 @@ fieldset input:focus-visible + span {
 }
 
 /* Meerkeuze en eens/oneens */
-.choice_options {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-s);
-    width: 100%;
-}
+.choice_options input {
+       appearance: none;
+       width: 1rem;    
+       height: 1rem;    
+       border: 1.5px solid var(--border-color);    
+       border-radius: 50%;   
+       cursor: pointer;    
+       display: grid;    
+       place-content: center;
+         
+       &:checked {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+
+        &::before {
+            content: "✓";
+            color: white;
+        }
+    }
+    }
 
 .choice_options label {
     display: flex;
