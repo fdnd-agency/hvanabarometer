@@ -213,6 +213,10 @@ import { fade } from 'svelte/transition';
   transform-origin: left center;
   color: var(--text);
 }
+.form_intro {
+  margin-bottom: var(--spacing-m);
+  font-size: var(--font-size-small);
+}
 
 /*de vragennnnnnn*/
 fieldset {
@@ -272,6 +276,29 @@ fieldset input:checked + span {
 fieldset input:focus-visible + span {
   outline: 3px solid var(--primary-color);
   outline-offset: 2px;
+}
+
+/* Meerkeuze en eens/oneens */
+.choice_options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    width: 100%;
+}
+
+.choice_options label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-s);
+    font-size: var(--font-size-small);
+    cursor: pointer;
+}
+
+.choice_options input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primary-color);
 }
 
 /* si tekstvelden guys */
