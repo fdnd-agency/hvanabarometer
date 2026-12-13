@@ -173,3 +173,165 @@ import { fade } from 'svelte/transition';
     </form>
   </div>
 </section>
+
+
+<style>
+
+.popup {
+  width: 22rem;
+  max-width: 90%;
+  margin: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.popup_inner {
+  box-sizing: border-box;
+  padding: var(--spacing-xl) var(--spacing-s) var(--spacing-m);
+  background: var(--background-color);
+  color: var(--text);
+  border: 2px solid var(--text-color-dark);
+  border-radius: 1rem;
+  font-family: "Montserrat", sans-serif;
+}
+
+  .close_button {
+    position: absolute;
+    top: var(--spacing-s);
+    left: var(--spacing-s);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+  
+.popup h2 {
+  margin-bottom: var(--spacing-s);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  color: var(--text);
+}
+
+/*de vragennnnnnn*/
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) 0;
+  margin: 0 0 var(--spacing-m);
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  width: 100%;
+  margin-bottom: var(--spacing-s);
+  font-size: var(--font-size-small);
+  color: var(--text);
+}
+
+fieldset label {
+  position: relative;
+  flex: 0 0 20%;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Alleen de rapportcijfers verbergen */
+fieldset > label input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+fieldset span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--primary-color);
+    color: var(--text-color-light);
+  }
+}
+
+fieldset input:checked + span {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-color-light);
+}
+
+fieldset input:focus-visible + span {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* si tekstvelden guys */
+.hva-email {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-small);
+}
+
+.explanation_field,
+.email_field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-s);
+  border: 2px solid var(--border-color);
+  background: var(--background-color);
+  color: var(--text);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: var(--font-size-small);
+}
+
+.explanation_field {
+  min-height: 6rem;
+  margin-bottom: var(--spacing-s);
+  resize: vertical;
+}
+
+.email_field {
+  margin-top: var(--spacing-xs);
+}
+
+.required_mark {
+  margin-left: var(--spacing-xs);
+  color: var(--primary-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.submit_button {
+  margin-top: var(--spacing-m);
+  padding: var(--spacing-s);
+  border: 0;
+  border-radius: var(--border-radius);
+  background: var(--primary-color);
+  color: var(--text-color-light);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+
+  &:hover {
+    background-color: darkblue;
+  }
+}
+
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.form_message {
+  color: red;
+}
+</style>
