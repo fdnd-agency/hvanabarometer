@@ -1,4 +1,69 @@
+<script>
+import { fade } from 'svelte/transition';
+  import "../styles/styleguide.css";
+ import { deserialize } from "$app/forms";
+    let { formulier } = $props();
 
+ let melding = $state ("");
+  async function verstuurFormulier(event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const button = event.submitter;
+
+    if (button.disabled) return;
+
+    melding = ""; 
+    button.classList.remove("opgeslagen", "error");
+    button.classList.add("laden");
+    button.disabled = true;
+    button.textContent = "Verzenden...";
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: new URLSearchParams(formData),
+      });
+
+      const result = deserialize(await response.text());
+     if (result.type === "failure") {
+  melding = result.data.error;
+
+  button.classList.remove("laden");
+  button.classList.add("error");
+
+  if (result.data.alGestemd) {
+    button.disabled = true;
+    button.textContent = "Al gestemd vandaag";
+  } else {
+    button.disabled = false;
+    button.textContent = "Verzend";
+  }
+
+  return;
+}
+      button.classList.remove("laden");
+      button.classList.add("opgeslagen");
+      button.textContent = "Verzonden ✔";
+
+      setTimeout(() => {
+        const popup = document.querySelector("#popup");
+        popup.close();
+      }, 1000);
+    } catch (error) {
+      melding = "Er ging iets mis bij het versturen";
+
+      button.classList.remove("laden");
+      button.classList.add("error");
+      button.disabled = false;
+      button.textContent = "Opnieuw proberen";
+
+      console.error("Fout bij verzenden:", error);
+    }
+  }
+</script>
 
 <section class="popup">
   <div class="popup_inner">
