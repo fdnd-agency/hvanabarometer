@@ -151,7 +151,7 @@
 
   .total {
     text-align: right;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
@@ -174,8 +174,9 @@
   .form-link,
   .delete {
     font-size: inherit;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semibold);
     text-decoration: underline;
+    text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
   }
 
