@@ -36,9 +36,6 @@
           </td>
 
           <td class="actions">
-            <a class="form-link" href="/redactie/peilingen/{peiling.id}">
-              Formulier
-            </a>
             <form method="POST" action="?/verwijder">
               <input type="hidden" name="id" value={peiling.id} />
               <button type="submit" class="delete">Verwijder</button>
@@ -171,20 +168,16 @@
     }
   }
 
-  .form-link,
-  .delete {
-    font-size: inherit;
-    font-weight: var(--font-weight-semibold);
-    text-decoration: underline;
-    text-decoration-thickness: 0.05rem;
-    text-underline-offset: 0.2em;
-  }
-
   .delete {
     padding: 0;
     border: none;
     background: none;
+    font-size: inherit;
+    font-weight: var(--font-weight-semibold);
     color: var(--danger-color);
+    text-decoration: underline;
+    text-decoration-thickness: 0.05rem;
+    text-underline-offset: 0.2rem;
     cursor: pointer;
 
     &:hover {
@@ -284,7 +277,6 @@
       border-top: 1px solid var(--border-color-light);
     }
 
-    .form-link,
     .delete {
       display: inline-flex;
       align-items: center;
@@ -326,10 +318,6 @@
     .actions {
       text-align: right;
       white-space: nowrap;
-
-      form {
-        margin-inline-start: var(--spacing-s);
-      }
     }
   }
 
