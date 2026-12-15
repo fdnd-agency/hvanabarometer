@@ -96,7 +96,6 @@
   }
 
   thead th {
-    font-size: 0.75em;
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-caps);
     text-transform: uppercase;
@@ -256,12 +255,6 @@
 
     .total {
       grid-area: total;
-    }
-
-    .type,
-    .audience,
-    .total {
-      font-size: 0.875em;
     }
 
     .total-unit {
