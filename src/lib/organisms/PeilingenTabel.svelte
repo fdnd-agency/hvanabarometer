@@ -263,9 +263,7 @@
     .actions {
       grid-area: actions;
       display: flex;
-      gap: var(--spacing-m);
-      margin-block-start: var(--spacing-s);
-      padding-block-start: var(--spacing-s);
+      margin-block-start: var(--spacing-xs);
       border-top: 1px solid var(--border-color-light);
     }
 
