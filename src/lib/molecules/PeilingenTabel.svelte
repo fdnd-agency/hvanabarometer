@@ -10,6 +10,7 @@
     <a class="add-button" href="/redactie/peilingen/nieuw">+ Nieuwe peiling</a>
   </header>
 
+ {#if peilingen.length}
   <table aria-labelledby="peilingen-title">
     <thead>
       <tr>
@@ -45,6 +46,9 @@
       {/each}
     </tbody>
   </table>
+ {:else}
+   <p>Nog geen peilingen.</p>
+  {/if} 
 </section>
 
 <style>
