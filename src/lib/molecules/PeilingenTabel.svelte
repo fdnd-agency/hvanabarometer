@@ -6,11 +6,11 @@
 
 <section>
   <header>
-    <h2>Alle peilingen</h2>
+    <h2 id="peilingen-title">Alle peilingen</h2>
     <a class="add-button" href="/redactie/peilingen/nieuw">+ Nieuwe peiling</a>
   </header>
 
-  <table>
+  <table aria-labelledby="peilingen-title">
     <thead>
       <tr>
         <th scope="col">Vraag</th>
