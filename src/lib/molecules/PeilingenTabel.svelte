@@ -52,7 +52,6 @@
 </section>
 
 <style>
-  /* ---- Header ---- */
   section {
     --card-shadow: 0 2px 12px hsl(220 40% 30% / 0.08);
 
@@ -61,7 +60,7 @@
     max-width: var(--content-width);
     margin-inline: auto;
     padding-inline: var(--spacing-s);
-    padding-block: var(--hero-height) var(--spacing-l); /* voor nu tijdelijk */
+    padding-block: var(--hero-height) var(--spacing-l);
   }
 
   header {
@@ -91,7 +90,6 @@
     }
   }
 
-  /* ---- Tabel ---- */
   table {
     width: 100%;
     border-collapse: separate;
@@ -111,7 +109,6 @@
     position: relative;
   }
 
-  /* ---- cellen ---- */
   .question {
     font-weight: var(--font-weight);
     text-align: left;
@@ -161,7 +158,6 @@
     color: var(--text-color-muted);
   }
 
-  /* ---- acties ---- */
   .actions {
     position: relative;
     z-index: 1; /* boven de stretched link */
@@ -192,7 +188,6 @@
     }
   }
 
-  /* ----- Mobiel: kaarten ---- */
   @container (width < 48em) {
     .add-button {
       flex: 1 1 100%;
@@ -281,7 +276,6 @@
     }
   }
 
-  /* ---- Tablet en desktop: tabel ---- */
   @container (width >= 48em) {
     table {
       border-radius: var(--border-radius-l);
@@ -318,14 +312,12 @@
     }
   }
 
-  /* ----- Tablet: zonder doelgroep ---- */
   @container (48em <= width < 64em) {
     .audience {
       display: none;
     }
   }
 
-  /* ---- Desktop: meer ruimte ----*/
   @container (width >= 64em) {
     th,
     td {
