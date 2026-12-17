@@ -1,5 +1,5 @@
 <script>
-  import PeilingenTabel from "$lib/molecules/PeilingenTabel.svelte";
+  import PeilingenTabel from "$lib/organisms/PeilingenTabel.svelte";
   let { data } = $props();
 </script>
 
