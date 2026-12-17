@@ -10,7 +10,7 @@
 <main>
   <RedactieHeader />
 
-  <form method="post" action="/redactie/peilingen">
+  <form method="post">
     <PeilingInfo />
     <PeilingVragen />
     <PeilingDoelgroep />
