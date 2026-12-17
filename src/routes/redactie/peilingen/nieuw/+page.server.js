@@ -1,0 +1,65 @@
+import { error, redirect } from "@sveltejs/kit";
+
+const BASE_URL = "https://fdnd-agency.directus.app/items";
+
+// Waarde in het formulier → keuze in de dropdown answer_options van hvana_questions
+const QUESTION_TYPES = {
+  "multiple-choice": "multiple choice",
+  grade: "rating",
+  agree: "agree disagree",
+};
+
+export const actions = {
+  default: async ({ request, fetch }) => {
+    const formData = await request.formData();
+    const title = formData.get("poll-title");
+
+    // De vragen heten question-1-text, question-2-text, ... (zonder JavaScript altijd 5).
+    // Lege vragen en lege opties slaan we over.
+    const questions = [];
+
+    for (let number = 1; number <= 10; number++) {
+      const text = formData.get(`question-${number}-text`)?.trim();
+      if (!text) continue;
+
+      const type = QUESTION_TYPES[formData.get(`question-${number}-type`)];
+      const options = formData
+        .getAll(`question-${number}-option`)
+        .map((option) => option.trim())
+        .filter((option) => option !== "");
+
+      questions.push({
+        text,
+        answer_options: type,
+        position: questions.length + 1,
+        hvana_answer_options:
+          type === "multiple choice"
+            ? options.map((option, index) => ({ text: option, position: index + 1 }))
+            : [],
+      });
+    }
+
+    // Alles in één POST: de poll met de vragen erin, en de opties in de vragen
+    const response = await fetch(`${BASE_URL}/hvana_polls`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        // De slug moet uniek zijn in Directus, daarom komt er een korte code achter
+        slug: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`,
+        introduction: formData.get("poll-intro"),
+        target_audience: formData.get("audience"),
+        status: "published",
+        submitted_at: new Date().toISOString(),
+        hvana_questions: questions,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error(await response.text());
+      error(500, "De peiling kon niet worden opgeslagen.");
+    }
+
+    redirect(303, "/redactie/dashboard");
+  },
+};
