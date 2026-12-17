@@ -4,6 +4,7 @@
   import Baroheader from "$lib/molecules/Baroheader.svelte";
   import BlauweArtikel from "$lib/molecules/BlauweArtikel.svelte";
   import BarometerPopup from "$lib/molecules/BarometerPopup.svelte";
+  import CalderMobile from "$lib/organisms/CalderMobile.svelte";
   let { data } = $props();
 </script>
 
@@ -12,6 +13,7 @@
 <BarometerPopup />
 <main>
   <BlauweArtikel />
+  <CalderMobile />
   <Artikel
     background="var(--white)"
     buttonColor="var(--primary-color)"
