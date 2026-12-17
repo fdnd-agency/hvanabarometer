@@ -5,5 +5,6 @@
 <svelte:head>
   <title>Nieuwe peiling | HVANA redactie</title>
 </svelte:head>
-
-<PeilingFormulier />
+<main>
+  <PeilingFormulier />
+</main>
