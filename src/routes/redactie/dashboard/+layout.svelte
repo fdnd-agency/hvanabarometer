@@ -1,18 +1,17 @@
 <script>
+  import DashboardHero from "$lib/molecules/DashboardHero.svelte";
   import DashboardHeader from "$lib/molecules/DashboardHeader.svelte";
 
   let { children } = $props();
 </script>
 
-<div class="dashboard">
+<main>
   <DashboardHeader />
-
-  <main></main>
-  {@render children()}
-</div>
+  <DashboardHero />
+</main>
 
 <style>
-  .dashboard {
+  main {
     min-height: 100vh;
     /* Blauwe balk bovenaan, daaronder lichtblauw */
     background: linear-gradient(
