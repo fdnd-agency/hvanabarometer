@@ -1,13 +1,63 @@
-// TIJDELIJK: statische data tot dat de we directus voor peilingen hebben!
-const peilingen = [
-  { id: 1, vraag: "Hoe was je dag op de HvA? (HvA-barometer)", type: "Rapportcijfer", doelgroep: "Studenten", totaal: 143 },
-  { id: 2, vraag: "Hoe vind je het aanbod van studentenhuisvesting in Amsterdam?", type: "Meerkeuze", doelgroep: "Studenten", totaal: 120 },
-  { id: 3, vraag: "Ik ervaar op dit moment een hoge werkdruk.", type: "Eens / oneens", doelgroep: "Medewerkers", totaal: 486 },
-  { id: 4, vraag: "Hoe was je tentamenweek?", type: "Rapportcijfer", doelgroep: "Studenten", totaal: 0 },
-  { id: 5, vraag: "Wat vind je van het eten in de kantine?", type: "Meerkeuze", doelgroep: "Iedereen", totaal: 0 },
-  { id: 6, vraag: "Heb je genoeg contacturen met je docenten?", type: "Meerkeuze", doelgroep: "Studenten", totaal: 201 },
-];
+// Basis-URL van de Directus API
+const BASE_URL = "https://fdnd-agency.directus.app/items";
 
-export async function load() {
-  return { peilingen };
+const TYPE_LABELS = {
+  "multiple choice": "Meerkeuze",
+  rating: "Rapportcijfer",
+  "agree disagree": "Eens / oneens",
+};
+
+const AUDIENCE_LABELS = {
+  students: "Studenten",
+  employees: "Medewerkers",
+  everyone: "Iedereen",
+};
+
+async function getItems(fetch, path) {
+  const response = await fetch(`${BASE_URL}/${path}`);
+
+  if (!response.ok) {
+    throw new Error(await response.text());
+  }
+
+  const { data } = await response.json();
+  return data ?? [];
+}
+
+async function getResponseCounts(fetch) {
+  try {
+    const counts = await getItems(fetch, "hvana_responses?aggregate[count]=id&groupBy[]=poll_id");
+    return new Map(counts.map((row) => [row.poll_id, Number(row.count.id)]));
+  } catch (error) {
+    console.error("Fout bij tellen responses:", error);
+    return new Map();
+  }
+}
+
+export async function load({ fetch }) {
+  try {
+    const [polls, countByPoll] = await Promise.all([
+      getItems(
+        fetch,
+        "hvana_polls?fields=id,slug,title,target_audience,hvana_questions.answer_options" +
+          "&deep[hvana_questions][_sort]=position&deep[hvana_questions][_limit]=1" +
+          "&sort=-submitted_at&limit=-1",
+        ),
+      getResponseCounts(fetch),  
+    ]);
+
+    const peilingen = polls.map((poll) => ({
+      id: poll.id,
+      slug: poll.slug,
+      vraag: poll.title,
+      type: TYPE_LABELS[poll.hvana_questions?.[0]?.answer_options] ?? "–",
+      doelgroep: AUDIENCE_LABELS[poll.target_audience?.toLowerCase()] ?? "–",
+      totaal: countByPoll.get(poll.id) ?? 0,
+    }));
+
+    return { peilingen };
+  } catch (error) {
+    console.error("Fout bij laden peilingen:", error);
+    return { peilingen: [] };
+  }
 }

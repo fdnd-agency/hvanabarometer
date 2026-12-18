@@ -8,6 +8,7 @@
 <main>
   <DashboardHeader />
   <DashboardHero />
+  {@render children()}
 </main>
 
 <style>
