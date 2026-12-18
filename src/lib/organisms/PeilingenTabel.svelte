@@ -60,7 +60,7 @@
     max-width: var(--content-width);
     margin-inline: auto;
     padding-inline: var(--spacing-s);
-    padding-block: var(--hero-height) var(--spacing-l);
+    padding-block: var(--spacing-l);
   }
 
   header {

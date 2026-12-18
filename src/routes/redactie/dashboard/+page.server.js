@@ -51,7 +51,7 @@ export async function load({ fetch }) {
       slug: poll.slug,
       vraag: poll.title,
       type: TYPE_LABELS[poll.hvana_questions?.[0]?.answer_options] ?? "–",
-      doelgroep: AUDIENCE_LABELS[poll.target_audience] ?? "–",
+      doelgroep: AUDIENCE_LABELS[poll.target_audience?.toLowerCase()] ?? "–",
       totaal: countByPoll.get(poll.id) ?? 0,
     }));
 
