@@ -2,19 +2,17 @@
 const BASE_URL = "https://fdnd-agency.directus.app/items";
 
 const TYPE_LABELS = {
-  MULTIPLE_CHOICE: "Meerkeuze",
-  RATING: "Rapportcijfer",
-  AGREE_DISAGREE: "Eens / oneens",
-  OPEN_ENDED: "Open vraag",
+  "multiple choice": "Meerkeuze",
+  rating: "Rapportcijfer",
+  "agree disagree": "Eens / oneens",
 };
 
 const AUDIENCE_LABELS = {
-  STUDENTS: "Studenten",
-  EMPLOYEES: "Medewerkers",
-  EVERYONE: "Iedereen",
+  students: "Studenten",
+  employees: "Medewerkers",
+  everyone: "Iedereen",
 };
 
-// Haalt items uit een Directus-collectie op
 async function getItems(fetch, path) {
   const response = await fetch(`${BASE_URL}/${path}`);
 
@@ -26,35 +24,39 @@ async function getItems(fetch, path) {
   return data ?? [];
 }
 
+async function getResponseCounts(fetch) {
+  try {
+    const counts = await getItems(fetch, "hvana_responses?aggregate[count]=id&groupBy[]=poll_id");
+    return new Map(counts.map((row) => [row.poll_id, Number(row.count.id)]));
+  } catch (error) {
+    console.error("Fout bij tellen responses:", error);
+    return new Map();
+  }
+}
+
 export async function load({ fetch }) {
   try {
-    const [polls, questions, counts] = await Promise.all([
-      getItems(fetch, "hvana_polls?fields=id,slug,title,target_audience&sort=-submitted_at&limit=-1"),
-      getItems(fetch, "hvana_questions?fields=poll_id,type&sort=position&limit=-1"),
-      getItems(fetch, "hvana_responses?aggregate[count]=id&groupBy[]=poll_id"),
+    const [polls, countByPoll] = await Promise.all([
+      getItems(
+        fetch,
+        "hvana_polls?fields=id,slug,title,target_audience,hvana_questions.answer_options" +
+          "&deep[hvana_questions][_sort]=position&deep[hvana_questions][_limit]=1" +
+          "&sort=-submitted_at&limit=-1",
+        ),
+      getResponseCounts(fetch),  
     ]);
-
-    // Type van de eerste vraag per peiling
-    const typeByPoll = new Map();
-    for (const { poll_id, type } of questions) {
-      if (!typeByPoll.has(poll_id)) typeByPoll.set(poll_id, type);
-    }
-
-    // Aantal responses per peiling
-    const countByPoll = new Map(counts.map((row) => [row.poll_id, Number(row.count.id)]));
 
     const peilingen = polls.map((poll) => ({
       id: poll.id,
       slug: poll.slug,
       vraag: poll.title,
-      type: TYPE_LABELS[typeByPoll.get(poll.id)] ?? "–",
+      type: TYPE_LABELS[poll.hvana_questions?.[0]?.answer_options] ?? "–",
       doelgroep: AUDIENCE_LABELS[poll.target_audience] ?? "–",
       totaal: countByPoll.get(poll.id) ?? 0,
     }));
 
     return { peilingen };
   } catch (error) {
-    // 500-pagina voor als directus onbreikbaaar is
     console.error("Fout bij laden peilingen:", error);
     return { peilingen: [] };
   }
