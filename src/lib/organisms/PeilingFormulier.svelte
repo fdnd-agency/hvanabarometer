@@ -5,18 +5,64 @@
   import PeilingDoelgroep from "$lib/molecules/PeilingDoelgroep.svelte";
   import ToelichtingVragen from "$lib/molecules/ToelichtingVragen.svelte";
   import InplanButton from "$lib/molecules/InplanButton.svelte";
+  import { enhance } from "$app/forms";
+
+  // form: wat de action teruggeeft, { success, title } of { error }
+  let { form } = $props();
+
+  let isLoading = $state(false);
+  let savedCount = $state(0);
+  let message;
+
+  // Progressive enhancement: zonder JavaScript post het formulier gewoon en laadt de pagina opnieuw.
+  // Met JavaScript blijft de pagina staan en zie je een loading state op de knop.
+  function submitPoll({ cancel }) {
+    // Niet twee keer versturen terwijl het formulier nog bezig is
+    if (isLoading) return cancel();
+    isLoading = true;
+
+    return async ({ result, update }) => {
+      // reset: false, bij een fout blijven je vragen staan
+      await update({ reset: false });
+      isLoading = false;
+
+      // Na opslaan een nieuw, leeg formulier ({#key} hieronder).
+      // form.reset() is niet genoeg: PeilingVragen voegt vragen toe buiten Svelte om.
+      if (result.type === "success") savedCount += 1;
+      message.focus();
+    };
+  }
 </script>
 
 <main>
   <RedactieHeader />
 
-  <form method="post">
-    <PeilingInfo />
-    <PeilingVragen />
-    <PeilingDoelgroep />
-    <ToelichtingVragen />
-    <InplanButton />
-  </form>
+  {#key savedCount}
+    <form method="post" use:enhance={submitPoll}>
+      <PeilingInfo />
+      <PeilingVragen />
+      <PeilingDoelgroep />
+      <ToelichtingVragen />
+      <InplanButton {isLoading} />
+    </form>
+  {/key}
+
+  <!-- output is een statusmelding. Zonder JavaScript laadt de pagina opnieuw:
+       autofocus brengt je dan naar de melding, met JavaScript doet focus() dat -->
+  <!-- svelte-ignore a11y_autofocus -->
+  <output
+    bind:this={message}
+    tabindex="-1"
+    autofocus={Boolean(form)}
+    data-state={form?.success ? "success" : form?.error ? "error" : undefined}
+  >
+    {#if form?.success}
+      <strong>{form.title}</strong> is ingepland.
+      <a href="/redactie/dashboard">Bekijk alle peilingen</a>
+    {:else if form?.error}
+      {form.error}
+    {/if}
+  </output>
 </main>
 
 <style>
