@@ -1,3 +1,8 @@
+<script>
+  // isLoading: true terwijl het formulier met JavaScript wordt verstuurd
+  let { isLoading = false } = $props();
+</script>
+
 <p>
   <button type="submit">Inplannen</button>
   <button type="submit" data-loading={isLoading || undefined}>
