@@ -128,3 +128,14 @@
       }
     }
 
+    @media (min-width: 48em) {
+      nav {
+        align-self: center;
+
+        ul {
+          padding-inline-start: 0;
+        }
+      }
+    }
+  }
+</style>
