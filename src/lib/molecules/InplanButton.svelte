@@ -25,5 +25,12 @@
       background: var(--text-color);
       color: var(--background-color);
     }
+
+    /* Loading state: grijs, zodat je ziet dat er niet nog een keer geklikt hoeft te worden */
+    &[data-loading] {
+      background: var(--text-color-muted);
+      color: var(--text-on-primary);
+      cursor: progress;
+    }
   }
 </style>
