@@ -50,3 +50,81 @@
     {/each}
   </ul>
 </footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl) var(--spacing-m);
+    background-color: var(--black);
+    color: var(--white);
+
+    /* the logo is blue by default, white on the black footer */
+    :global(.hvana-logo) {
+      width: 12.5rem;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    a {
+      color: var(--white);
+      font-family: "U8 Regular web", sans-serif;
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight);
+
+      &:focus-visible {
+        outline-color: var(--white);
+      }
+    }
+
+    nav {
+      align-self: stretch;
+
+      h2 {
+        margin-block-end: var(--spacing-m);
+        font-size: var(--font-size-small);
+      }
+
+      ul {
+        padding-inline-start: var(--spacing-m);
+      }
+
+      li {
+        padding-block: var(--spacing-xs) 0;
+      }
+    }
+
+    address {
+      font-style: normal;
+
+      a {
+        font-weight: var(--font-weight-bold);
+        text-decoration: underline 2px var(--yellow);
+        text-underline-offset: 0.25em;
+
+        &:hover {
+          text-decoration-thickness: 4px;
+        }
+      }
+    }
+
+    > ul {
+      display: flex;
+      gap: var(--spacing-s);
+
+      a {
+        display: block;
+
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+
+      img {
+        display: block;
+        filter: brightness(0) invert(1);
+      }
+    }
+
