@@ -1,5 +1,8 @@
 <p>
   <button type="submit">Inplannen</button>
+  <button type="submit" data-loading={isLoading || undefined}>
+    {isLoading ? "Bezig met inplannen…" : "Inplannen"}
+  </button>
 </p>
 
 <style>
