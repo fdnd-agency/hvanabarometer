@@ -1,5 +1,12 @@
+<script>
+  // isLoading: true terwijl het formulier met JavaScript wordt verstuurd
+  let { isLoading = false } = $props();
+</script>
+
 <p>
-  <button type="submit">Inplannen</button>
+  <button type="submit" data-loading={isLoading || undefined}>
+    {isLoading ? "Bezig met inplannen…" : "Inplannen"}
+  </button>
 </p>
 
 <style>
@@ -24,6 +31,13 @@
     &:hover {
       background: var(--text-color);
       color: var(--background-color);
+    }
+
+    /* Loading state: grijs, zodat je ziet dat er niet nog een keer geklikt hoeft te worden */
+    &[data-loading] {
+      background: var(--text-color-muted);
+      color: var(--text-on-primary);
+      cursor: progress;
     }
   }
 </style>

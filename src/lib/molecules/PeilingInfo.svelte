@@ -49,13 +49,13 @@
     type="text"
     id="poll-title"
     name="poll-title"
-    value="Tentamenweek"
+    placeholder="Bijvoorbeeld: Tentamenweek"
     maxlength="80"
     required
   />
   <small
     >De naam van de peiling. Staat bovenaan de pagina op hvana.nl.
-    <output hidden for="poll-title">12/80</output></small
+    <output hidden for="poll-title">0/80</output></small
   >
 </p>
 
