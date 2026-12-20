@@ -37,6 +37,23 @@
     gap: var(--spacing-m);
   }
 
+  /* Success: HvA-teal. Error: rood. De tekst blijft --text-color, voor genoeg contrast in licht en donker */
+  output[data-state] {
+    display: block;
+    margin-block-start: var(--spacing-m);
+    padding: var(--spacing-s);
+    border-inline-start: var(--spacing-xs) solid var(--teal);
+    font-weight: var(--font-weight-bold);
+
+    &[data-state="error"] {
+      border-color: var(--danger-color);
+    }
+
+    a {
+      display: block;
+    }
+  }
+
   /* Middle layout: alle maten zijn in rem, dus een grotere basis schaalt de hele pagina mee */
   @media (min-width: 48em) {
     :global(html) {
