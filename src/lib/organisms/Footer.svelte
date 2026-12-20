@@ -100,7 +100,7 @@
       font-style: normal;
 
       a {
-        font-weight: var(--font-weight-bold);
+        font-family: var(--font-heading);
         text-decoration: underline 2px var(--yellow);
         text-underline-offset: 0.25em;
 
