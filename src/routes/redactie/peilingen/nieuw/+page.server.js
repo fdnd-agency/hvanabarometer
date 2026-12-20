@@ -1,4 +1,4 @@
-import { error, redirect } from "@sveltejs/kit";
+import { fail } from "@sveltejs/kit";
 
 const BASE_URL = "https://fdnd-agency.directus.app/items";
 
@@ -12,7 +12,11 @@ const QUESTION_TYPES = {
 export const actions = {
   default: async ({ request, fetch }) => {
     const formData = await request.formData();
-    const title = formData.get("poll-title");
+    const title = formData.get("poll-title")?.trim() ?? "";
+
+    if (!title) {
+      return fail(400, { error: "Vul een titel in." });
+    }
 
     // De vragen heten question-1-text, question-2-text, ... (zonder JavaScript altijd 5).
     // Lege vragen en lege opties slaan we over.
@@ -28,6 +32,10 @@ export const actions = {
         .map((option) => option.trim())
         .filter((option) => option !== "");
 
+      if (type === "multiple choice" && options.length < 2) {
+        return fail(400, { error: `Vraag ${number} is meerkeuze en heeft minstens 2 opties nodig.` });
+      }
+
       questions.push({
         text,
         answer_options: type,
@@ -39,27 +47,40 @@ export const actions = {
       });
     }
 
-    // Alles in één POST: de poll met de vragen erin, en de opties in de vragen
-    const response = await fetch(`${BASE_URL}/hvana_polls`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title,
-        // De slug moet uniek zijn in Directus, daarom komt er een korte code achter
-        slug: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`,
-        introduction: formData.get("poll-intro"),
-        target_audience: formData.get("audience"),
-        status: "published",
-        submitted_at: new Date().toISOString(),
-        hvana_questions: questions,
-      }),
-    });
-
-    if (!response.ok) {
-      console.error(await response.text());
-      error(500, "De peiling kon niet worden opgeslagen.");
+    if (questions.length === 0) {
+      return fail(400, { error: "Vul minstens één vraag in." });
     }
 
-    redirect(303, "/redactie/dashboard");
+    try {
+      // Alles in één POST: de poll met de vragen erin, en de opties in de vragen
+      const response = await fetch(`${BASE_URL}/hvana_polls`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          // De slug moet uniek zijn in Directus, daarom komt er een korte code achter
+          slug: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`,
+          introduction: formData.get("poll-intro"),
+          target_audience: formData.get("audience"),
+          status: "published",
+          submitted_at: new Date().toISOString(),
+          hvana_questions: questions,
+        }),
+      });
+
+      // Directus reageert, maar met een foutcode
+      if (!response.ok) {
+        console.error(await response.text());
+        return fail(500, { error: "De peiling kon niet worden opgeslagen. Probeer het opnieuw." });
+      }
+    } catch (fetchError) {
+      // Directus is niet bereikbaar ("fetch failed")
+      console.error(fetchError);
+      return fail(503, {
+        error: "Directus is niet bereikbaar. Controleer je internet en probeer het opnieuw.",
+      });
+    }
+
+    return { success: true, title };
   },
 };
