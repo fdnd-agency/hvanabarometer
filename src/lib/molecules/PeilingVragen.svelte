@@ -142,10 +142,10 @@
 <script>
   import { onMount } from "svelte";
 
-  // Zonder JavaScript staan er 5 vragen klaar; de eerste is een voorbeeld en verplicht
+  // Zonder JavaScript staan er 5 vragen klaar; de eerste is verplicht
   const maxQuestionLength = 120;
   const questions = [
-    { text: "Hoe was je tentamenweek?", type: "grade" },
+    { text: "", type: "grade" },
     { text: "", type: "multiple-choice" },
     { text: "", type: "multiple-choice" },
     { text: "", type: "multiple-choice" },
@@ -212,6 +212,7 @@
         id="question-{number}-text"
         name="question-{number}-text"
         value={question.text}
+        placeholder="Bijvoorbeeld: Hoe was je tentamenweek?"
         maxlength={maxQuestionLength}
         required={number === 1}
       />
