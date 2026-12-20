@@ -173,7 +173,8 @@ label,
 legend,
 small,
 button,
-form {
+form,
+output {
   font-family: "Montserrat", sans-serif;
 }
 
