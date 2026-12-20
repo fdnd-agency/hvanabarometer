@@ -44,7 +44,12 @@
     {#each socialLinks as social}
       <li>
         <a href={social.href}>
-          <img src="/assets/{social.icon}" alt={social.name} width="24" height="24" />
+          <picture>
+            {#if social.icon.endsWith(".png")}
+              <source srcset="/assets/{social.icon.replace('.png', '.avif')}" type="image/avif" />
+            {/if}
+            <img src="/assets/{social.icon}" alt={social.name} width="24" height="24" loading="lazy" />
+          </picture>
         </a>
       </li>
     {/each}
