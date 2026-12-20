@@ -7,8 +7,8 @@
   let { data } = $props();
 </script>
 
-<Header />
 <Baroheader average={data.average} voteCount={data.voteCount} />
+<Header />
 <BarometerPopup />
 <main>
   <BlauweArtikel />
