@@ -19,11 +19,11 @@
     top: 0;
     z-index: 10;
     background-color: var(--background-color);
-    padding: 10px 20px;
+    padding: 6px 20px;
     @media (min-width: 810px) {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      padding: 10px 40px;
+      padding: 6px 40px;
     }
 
     /* Progressive enhancement: scroll-driven animations zijn niet widely available.
