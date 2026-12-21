@@ -7,17 +7,15 @@
   } = $props();
 </script>
 
-<section>
-  <article class="cards">
-    <a class="card" href="#WONTDO">
-      <img {src} {alt} />
-      <span class="tag">{tag}</span>
-      <h3>
-        {title}
-      </h3>
-    </a>
-  </article>
-</section>
+<article class="cards">
+  <a class="card" href="#WONTDO">
+    <img {src} {alt} />
+    <span class="tag">{tag}</span>
+    <h3>
+      {title}
+    </h3>
+  </a>
+</article>
 
 <style>
   .cards {

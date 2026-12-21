@@ -24,6 +24,7 @@
 
 <style>
   .articlebox li {
+    display: grid;
     flex: 1;
     max-width: 400px;
   }
@@ -42,6 +43,7 @@
 
     @media (min-width: 1000px) {
       flex-direction: row;
+      align-items: stretch;
     }
   }
   .clickmorebtn {
