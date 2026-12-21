@@ -100,10 +100,29 @@
     gap: 0;
   }
 
+  button:focus-visible {
+    outline: 2px solid var(--primary-color);
+  }
+
   .menu {
     display: flex;
-    @media (min-width: 810px) {
+    @media (min-width: 1120px) {
       display: none;
+    }
+  }
+
+  #mobile-menu {
+    margin: 0 0 0 auto;
+    padding: var(--spacing-l);
+    border: 0;
+    background-color: var(--blue);
+
+    :global(a) {
+      color: var(--white);
+    }
+
+    :global(a:focus-visible) {
+      outline-color: var(--white);
     }
   }
   img {
