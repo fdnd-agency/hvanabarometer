@@ -16,11 +16,11 @@
   ];
 
   const socialLinks = [
-    { name: "X", icon: "twitter.png", href: "https://twitter.com/HvanA_nl" },
-    { name: "Instagram", icon: "instagram.png", href: "https://www.instagram.com/hvana_nl/" },
+    { name: "X", icon: "twitter-white.png", href: "https://twitter.com/HvanA_nl" },
+    { name: "Instagram", icon: "instagram-white.png", href: "https://www.instagram.com/hvana_nl/" },
     { name: "TikTok", icon: "tiktok.svg", href: "https://www.tiktok.com/@hvana_nl" },
-    { name: "YouTube", icon: "youtube.png", href: "https://www.youtube.com/c/HvanA" },
-    { name: "LinkedIn", icon: "linkedin.png", href: "https://nl.linkedin.com/company/hvana" },
+    { name: "YouTube", icon: "youtube-white.png", href: "https://www.youtube.com/c/HvanA" },
+    { name: "LinkedIn", icon: "linkedin-white.png", href: "https://nl.linkedin.com/company/hvana" },
   ];
 </script>
 
@@ -40,20 +40,22 @@
     <a href="mailto:info@hvana.nl">info@hvana.nl</a>
   </address>
 
-  <ul>
-    {#each socialLinks as social}
-      <li>
-        <a href={social.href}>
-          <picture>
-            {#if social.icon.endsWith(".png")}
-              <source srcset="/assets/{social.icon.replace('.png', '.avif')}" type="image/avif" />
-            {/if}
-            <img src="/assets/{social.icon}" alt={social.name} width="24" height="24" loading="lazy" />
-          </picture>
-        </a>
-      </li>
-    {/each}
-  </ul>
+  <nav>
+    <ul>
+      {#each socialLinks as social}
+        <li>
+          <a href={social.href}>
+            <picture>
+              {#if social.icon.endsWith(".png")}
+                <source srcset="/assets/{social.icon.replace('.png', '.avif')}" type="image/avif" />
+              {/if}
+              <img src="/assets/{social.icon}" alt={social.name} width="24" height="24" loading="lazy" />
+            </picture>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </nav>
 </footer>
 
 <style>
@@ -84,7 +86,7 @@
       }
     }
 
-    nav {
+    nav:first-of-type {
       align-self: stretch;
 
       h2 {
@@ -115,7 +117,7 @@
       }
     }
 
-    > ul {
+    nav:last-of-type ul {
       display: flex;
       gap: var(--spacing-s);
 
@@ -129,12 +131,11 @@
 
       img {
         display: block;
-        filter: brightness(0) invert(1);
       }
     }
 
     @media (min-width: 48em) {
-      nav {
+      nav:first-of-type {
         align-self: center;
 
         ul {
