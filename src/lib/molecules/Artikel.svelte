@@ -57,6 +57,12 @@
     text-decoration: none;
     text-transform: uppercase;
     font-weight: bold;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--yellow);
+      color: var(--black);
+    }
   }
   @media (prefers-color-scheme: dark) {
     section {
