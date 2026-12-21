@@ -125,6 +125,19 @@
     background-color: var(--blue);
     color: var(--white);
 
+    .close {
+      display: block;
+      width: fit-content;
+      margin-inline-start: auto;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .close:focus-visible {
+      outline-color: var(--white);
+    }
 
     :global(a) {
       color: var(--white);
