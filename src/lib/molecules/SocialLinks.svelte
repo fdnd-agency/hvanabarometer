@@ -1,3 +1,11 @@
+<script>
+  import NiewsLink from "$lib/atomen/NiewsLink.svelte";
+  import VideoLink from "$lib/atomen/VideoLink.svelte";
+  import ColumnLink from "$lib/atomen/ColumnLink.svelte";
+  import OpinieLink from "$lib/atomen/OpinieLink.svelte";
+  import PodcastLink from "$lib/atomen/PodcastLink.svelte";
+</script>
+
 <div class="container-icons-search">
   <div class="wrapper-icons">
     <a
@@ -46,9 +54,23 @@
     <img class="search-img" src="/assets/search.svg" alt="search-icon" />
   </button>
 
-  <button class="menu">
-    <img class="menu-img" src="/assets/menu.png" alt="menu-icon" />
+  <button class="menu" popovertarget="mobile-menu">
+    <img class="menu-img" src="/assets/menu.svg" alt="Menu" />
   </button>
+
+  <!-- Progressive enhancement: popover is newly available, werkt zonder JavaScript -->
+  <nav id="mobile-menu" popover>
+    <button class="close" popovertarget="mobile-menu" popovertargetaction="hide">
+      Sluiten
+    </button>
+    <ul>
+      <NiewsLink />
+      <VideoLink />
+      <ColumnLink />
+      <OpinieLink />
+      <PodcastLink />
+    </ul>
+  </nav>
 </div>
 
 <style>
@@ -81,10 +103,47 @@
     gap: 0;
   }
 
+  button:focus-visible {
+    outline: 2px solid var(--primary-color);
+  }
+
   .menu {
     display: flex;
-    @media (min-width: 810px) {
+    @media (min-width: 1120px) {
       display: none;
+    }
+  }
+
+  #mobile-menu {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: var(--spacing-l);
+    border: 0;
+    background-color: var(--blue);
+    color: var(--white);
+
+    .close {
+      display: block;
+      width: fit-content;
+      margin-inline-start: auto;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .close:focus-visible {
+      outline-color: var(--white);
+    }
+
+    :global(a) {
+      color: var(--white);
+    }
+
+    :global(a:focus-visible) {
+      outline-color: var(--white);
     }
   }
   img {

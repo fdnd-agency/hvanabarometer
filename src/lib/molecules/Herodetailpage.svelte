@@ -42,6 +42,13 @@
         color: var(--text-color-light);
         padding-bottom: var(--spacing-l);
         padding-top: var(--spacing-xl);
+
+        /* Ruimte voor de doorzichtige header, die alleen met ondersteuning over de hero ligt */
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                padding-top: calc(var(--spacing-xl) + var(--header-height));
+            }
+        }
     }
 
     .inner {

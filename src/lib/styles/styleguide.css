@@ -84,6 +84,8 @@
 
   /* layout */
   --hero-height: 305px;
+  /* logohoogte plus ruimte boven en onder */
+  --header-height: calc(clamp(2.3125rem, 1.75rem + 2.8125vw, 4rem) + 18px);
   --content-width: 70rem;
   /* Randen */
   --border: 1px solid var(--border-color);

@@ -2,7 +2,7 @@
   let { average = null, voteCount = 0 } = $props();
 </script>
 
-<header class="hva-meter">
+<aside class="hva-meter">
   <p>
     <span class="headertext">
       <strong>HvA-Meter</strong>
@@ -20,7 +20,7 @@
   </p>
   <p class="question">Welk cijfer geef jij je dag?</p>
   <button class="vote" command="show-modal" commandfor="popup">Stem ➔</button>
-</header>
+</aside>
 
 <style>
   .hva-meter {
