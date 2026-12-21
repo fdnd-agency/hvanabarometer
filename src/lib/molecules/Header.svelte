@@ -36,6 +36,13 @@
         animation-timeline: scroll();
         animation-range: 0 5rem;
 
+        /* Het logo wordt kleiner tijdens het scrollen */
+        :global(.hvana-logo) {
+          animation: logo-shrink linear both;
+          animation-timeline: scroll();
+          animation-range: 0 5rem;
+        }
+
         /* Bovenaan zijn logo, links en iconen wit */
         > :global(*) {
           animation: header-content linear both;
@@ -49,6 +56,12 @@
   @keyframes header-background {
     from {
       background-color: transparent;
+    }
+  }
+
+  @keyframes logo-shrink {
+    to {
+      scale: 0.8;
     }
   }
 
