@@ -4,6 +4,7 @@
   import Baroheader from "$lib/molecules/Baroheader.svelte";
   import BlauweArtikel from "$lib/molecules/BlauweArtikel.svelte";
   import BarometerPopup from "$lib/molecules/BarometerPopup.svelte";
+  import Footer from "$lib/organisms/Footer.svelte";
   let { data } = $props();
 </script>
 
@@ -86,3 +87,4 @@
     ]}
   />
 </main>
+<Footer />

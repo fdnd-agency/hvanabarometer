@@ -6,7 +6,7 @@
 
 <header>
   <NavHeader />
-  <HvanaLogo />
+  <HvanaLogo priority="high" />
   <SocialLinks />
 </header>
 

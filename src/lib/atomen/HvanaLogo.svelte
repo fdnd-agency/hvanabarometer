@@ -1,3 +1,8 @@
+<script>
+  // only the logo above the fold should pass "high"
+  let { priority = "auto" } = $props();
+</script>
+
 <a href="/">
   <img
     class="hvana-logo"
@@ -6,7 +11,8 @@
     alt="HvanA"
     src="https://hvana.nl/wp-content/uploads/2023/03/hvana_logo_wit-2025.svg"
     data-orig-src="https://hvana.nl/wp-content/uploads/2023/03/hvana_logo_wit-2025.svg"
-    fetchpriority="high"
+    fetchpriority={priority}
+    loading={priority === "high" ? "eager" : "lazy"}
   />
 </a>
 
