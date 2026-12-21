@@ -116,9 +116,15 @@
 
   #mobile-menu {
     margin: 0 0 0 auto;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
     padding: var(--spacing-l);
     border: 0;
     background-color: var(--blue);
+    color: var(--white);
+
 
     :global(a) {
       color: var(--white);
