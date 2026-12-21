@@ -1,3 +1,11 @@
+<script>
+  import NiewsLink from "$lib/atomen/NiewsLink.svelte";
+  import VideoLink from "$lib/atomen/VideoLink.svelte";
+  import ColumnLink from "$lib/atomen/ColumnLink.svelte";
+  import OpinieLink from "$lib/atomen/OpinieLink.svelte";
+  import PodcastLink from "$lib/atomen/PodcastLink.svelte";
+</script>
+
 <div class="container-icons-search">
   <div class="wrapper-icons">
     <a
@@ -46,9 +54,20 @@
     <img class="search-img" src="/assets/search.svg" alt="search-icon" />
   </button>
 
-  <button class="menu">
-    <img class="menu-img" src="/assets/menu.png" alt="menu-icon" />
+  <button class="menu" popovertarget="mobile-menu">
+    <img class="menu-img" src="/assets/menu.png" alt="Menu" />
   </button>
+
+  <!-- Progressive enhancement: popover is newly available, werkt zonder JavaScript -->
+  <nav id="mobile-menu" popover>
+    <ul>
+      <NiewsLink />
+      <VideoLink />
+      <ColumnLink />
+      <OpinieLink />
+      <PodcastLink />
+    </ul>
+  </nav>
 </div>
 
 <style>
