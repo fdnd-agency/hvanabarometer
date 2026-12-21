@@ -60,6 +60,9 @@
 
   <!-- Progressive enhancement: popover is newly available, werkt zonder JavaScript -->
   <nav id="mobile-menu" popover>
+    <button class="close" popovertarget="mobile-menu" popovertargetaction="hide">
+      Sluiten
+    </button>
     <ul>
       <NiewsLink />
       <VideoLink />
