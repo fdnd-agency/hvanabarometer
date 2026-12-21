@@ -115,7 +115,6 @@
   }
 
   #mobile-menu {
-    margin: 0 0 0 auto;
     width: 100%;
     height: 100dvh;
     max-width: none;
