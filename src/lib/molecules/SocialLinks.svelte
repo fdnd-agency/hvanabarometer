@@ -55,7 +55,7 @@
   </button>
 
   <button class="menu" popovertarget="mobile-menu">
-    <img class="menu-img" src="/assets/menu.png" alt="Menu" />
+    <img class="menu-img" src="/assets/menu.svg" alt="Menu" />
   </button>
 
   <!-- Progressive enhancement: popover is newly available, werkt zonder JavaScript -->
