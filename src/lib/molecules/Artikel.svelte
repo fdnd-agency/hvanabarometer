@@ -12,7 +12,7 @@
 </script>
 
 <section
-  style="--bg: {background}; --btn-bg: {buttonColor}; --btn-color: {buttonTextColor}; --card-shadow: {cardShadow}"
+  style="--bg: {background}; --bg-dark: {darkBackground}; --btn-bg: {buttonColor}; --btn-color: {buttonTextColor}; --card-shadow: {cardShadow}"
 >
   <ul class="articlebox">
     {#each articles as article}
