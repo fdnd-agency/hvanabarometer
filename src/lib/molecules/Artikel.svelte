@@ -12,7 +12,7 @@
 </script>
 
 <section
-  style="--bg: {background}; --btn-bg: {buttonColor}; --btn-color: {buttonTextColor}; --card-shadow: {cardShadow}"
+  style="--bg: {background}; --bg-dark: {darkBackground}; --btn-bg: {buttonColor}; --btn-color: {buttonTextColor}; --card-shadow: {cardShadow}"
 >
   <ul class="articlebox">
     {#each articles as article}
@@ -24,6 +24,7 @@
 
 <style>
   .articlebox li {
+    display: grid;
     flex: 1;
     max-width: 400px;
   }
@@ -42,6 +43,7 @@
 
     @media (min-width: 1000px) {
       flex-direction: row;
+      align-items: stretch;
     }
   }
   .clickmorebtn {
@@ -55,6 +57,12 @@
     text-decoration: none;
     text-transform: uppercase;
     font-weight: bold;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--yellow);
+      color: var(--black);
+    }
   }
   @media (prefers-color-scheme: dark) {
     section {
